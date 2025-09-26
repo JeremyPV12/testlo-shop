@@ -1,0 +1,10 @@
+@if (product.isLoading()) {
+    <div class="h-screen flex justify-center items-center">
+        <span class="loading loading-spinner loading-xl"></span>
+    </div>
+}
+
+<!-- Content -->
+@if (product.hasValue()) {
+    <product-details [product]="product.value()!"  ></product-details>
+}

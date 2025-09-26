@@ -1,0 +1,57 @@
+<div class="overflow-x-auto">
+  <table class="table">
+    <!-- head -->
+    <thead>
+      <tr>
+        <th>Avatar</th>
+        <th>Title</th>
+        <th>Price</th>
+        <th>Inventory</th>
+        <th>Stock</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- row 1 -->
+       @for (product of products(); track $index) {
+        <tr>
+            <td>
+            <div class="flex items-center gap-3">
+                <div class="avatar">
+                    <div class="mask mask-squircle h-12 w-12">
+                        <img
+                        [src]="product.images | imageProduct"
+                        [alt]="product.title" />
+                    </div>
+                </div>
+            </div>
+            </td>
+            <td>
+                {{product.title}}
+            </td>
+            <td>{{product.price}}</td>
+            <td>
+                @for (item of product.sizes.join(','); track $index) {
+                    {{item}}
+                }
+            </td>
+            <td>
+                @if(product.stock <10){
+                    <span class="badge badge-error" >{{product.stock}}</span>
+                }@else {
+                    <span class="badge badge-warning" >{{product.stock}}</span>
+                }
+            </td>
+            <th>
+            <button 
+            [routerLink]="['/admin/product',product.id]"
+            class="btn btn-secondary hover:bg-primary btn-xs">ver mas</button>
+            </th>
+        </tr>
+       }
+      
+
+    </tbody>
+   
+  </table>
+</div>

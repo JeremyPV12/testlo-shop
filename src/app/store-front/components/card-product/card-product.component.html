@@ -1,0 +1,25 @@
+<div class="card bg-base-100 shadow-sm animate-fadeIn">
+  <figure>
+    <img
+      class="bg-cover"
+      [ngSrc]="product().images| imageProduct"
+      alt="Shoes"
+      width="800"
+      height="800"
+      placeholder
+      />
+  </figure>
+  <div class="card-body">
+    <h2 
+    [routerLink]="['/product',product().slug]"
+    class="card-title line-clamp-2 hover:underline cursor-pointer">{{product().title}}</h2>
+    <p class="line-clamp-3 mb-2" >{{product().description}}</p>
+    <div class="card-actions justify-end">
+        <a 
+        class="btn btn-primary"
+        [routerLink]="['/product',product().slug]">
+            View more
+        </a>
+    </div>
+  </div>
+</div>

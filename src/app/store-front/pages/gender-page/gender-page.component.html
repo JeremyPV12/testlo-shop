@@ -1,0 +1,18 @@
+<h1 class="text-3xl font-semibold font-montserrat" >Todos los productos para {{genderProduct()}}</h1>
+<h2 class="text-xl font-medium mb-5">Para todos los gustos</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 mt-2">
+  @if (!productResource.value()) {
+    <h4>Loading ...</h4>
+  }@else if (productResource.error()) {
+    <h4>ocurrio un error</h4>
+  }@else {
+      @for (item of productResource.value()?.products; track $index) {
+        <card-product [product]="item" ></card-product>
+      }@empty {
+        <h4>Cargando productos</h4>
+      }
+  }
+</div>
+
+<app-pagination [pages]="productResource.value()?.pages ?? 0" [currentPage]="paginationService.currentPage()" />

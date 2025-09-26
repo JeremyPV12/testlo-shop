@@ -1,0 +1,34 @@
+<h4 class="text-3xl text-secondary font-semibold pb-4" >Lista de productos</h4>
+<h5 class="text-xl" >
+    Total Page : 
+    <span class="text-accent">{{productResource.value()?.count}}</span>
+</h5>
+
+<div class="flex justify-between items-center">
+    <app-pagination 
+    [pages]="productResource.value()?.pages ?? 0"
+    [currentPage]="paginateService.currentPage()" ></app-pagination>
+
+    <select 
+    #valueSelect
+    (change)="sizePage.set(+valueSelect.value)"
+    class="select select-ghost w-32 bg-secondary" >
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="50">50</option>
+        <option value="100">100</option>
+    </select>
+
+    <button 
+    routerLink="/admin/product/new"
+    type="button" class="btn btn-info cursor-pointer" >New Product</button>
+
+</div>
+
+@if(!productResource.value()){
+    <h4>Loading</h4>
+}@else if (productResource.error()) {
+    <h4>Error</h4>
+}@else {
+    <product-list [products]="productResource.value()?.products ?? []" />
+}
